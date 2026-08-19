@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Savilu Desarrollo de Software</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter, JetBrains Mono, Hanken Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#78dc77",
+                        "surface-variant": "#e3e1e8",
+                        "inverse-primary": "#b1c5ff",
+                        "primary": "#00327d",
+                        "on-secondary-fixed-variant": "#005313",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "surface-bright": "#fbf8fe",
+                        "on-secondary-container": "#00731e",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2559bd",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#91f78e",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface": "#fbf8fe",
+                        "tertiary-container": "#892f1e",
+                        "secondary": "#006e1c",
+                        "on-secondary-fixed": "#002204",
+                        "background": "#fbf8fe",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#6a1909",
+                        "primary-container": "#0047ab",
+                        "surface-container-high": "#e9e7ed",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-tertiary-fixed-variant": "#802918",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dbd9df",
+                        "outline": "#737784",
+                        "inverse-surface": "#303035",
+                        "inverse-on-surface": "#f2f0f6",
+                        "on-tertiary-fixed": "#3e0500",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d5",
+                        "surface-container": "#efedf3",
+                        "on-primary-fixed-variant": "#00419e",
+                        "on-tertiary-container": "#ffa896",
+                        "secondary-fixed": "#94f990",
+                        "on-primary-fixed": "#001946",
+                        "on-primary-container": "#a5bdff",
+                        "surface-container-highest": "#e3e1e8",
+                        "on-surface-variant": "#434653",
+                        "on-background": "#1b1b20",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f5f3f9",
+                        "on-surface": "#1b1b20",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .metallic-bg {
+            background: linear-gradient(135deg, #F1F2F4 0%, #E2E4E9 100%);
+        }
+        .metallic-border {
+            border: 1px solid #E2E4E9;
+        }
+        .savila-shadow {
+            box-shadow: 0 4px 24px rgba(0, 71, 171, 0.08);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 71, 171, 0.12);
+            border-color: #00327d;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md full-width top-0 sticky border-b border-outline-variant/30 shadow-sm z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<img alt="Savilu Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXixn8Ge5_KqZIa2n9ohRxlczSi2iSmuI6iscYKOj7Wu4Ec54pvxc2xSb2isusGL-MnaGIM1nmd23knCSp57Wm3z9jRDIrVeP8rHAYaF9uNai1r-rbCgXJt_sUIV3EQM2ObwXaJFRE3M-iFbTgztdqY3KD19by-9VCou7pIGBObDKjdrdUK7eID-tyxoUp7BOUgqR3chSHfYpwNZDFXkcmPVabweVr4megEaTufVsIA0kBQ1RVnbprGIUGpifi_-ti5A"/>
+<span class="font-headline-lg text-headline-lg font-bold tracking-tighter text-on-surface dark:text-inverse-on-surface">SAVILU</span>
+</div>
+<!-- Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-lg duration-300" href="#nosotros">Nosotros</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-lg duration-300" href="#servicios">Servicios</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-lg duration-300" href="#por-que">Por qué Elegirnos</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-lg duration-300" href="#contacto">Contacto</a>
+</nav>
+<!-- Action -->
+<div class="hidden md:block">
+<a class="bg-tertiary text-on-tertiary px-6 py-3 rounded-lg font-label-md text-label-md font-bold hover:bg-tertiary/90 transition-colors shadow-sm active:scale-95 duration-150 ease-in-out border-t border-white/20" href="#contacto">Agendar Asesoría</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-24 px-margin-mobile md:px-margin-desktop overflow-hidden metallic-bg">
+<div class="absolute inset-0 opacity-10">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00327d" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="max-w-container-max mx-auto relative z-10 grid md:grid-cols-2 gap-gutter items-center">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-variant/50 border border-outline-variant/50 mb-6 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                        Ingeniería de Precisión
+                    </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-6 leading-tight">Savilu: Desarrollo de Software a la Medida que Impulsa tu Negocio.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                        Construimos soluciones robustas, escalables y orientadas a resultados. Transformamos desafíos complejos en software elegante con talento colombiano de clase mundial.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="bg-tertiary text-on-tertiary px-8 py-4 rounded-lg font-label-md text-label-md text-center font-bold hover:bg-tertiary/90 transition-colors shadow-md border-t border-white/20 inline-flex items-center justify-center gap-2" href="#contacto">
+                            Agendar Asesoría
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</a>
+<a class="bg-transparent border border-primary text-primary px-8 py-4 rounded-lg font-label-md text-label-md text-center font-bold hover:bg-primary/5 transition-colors inline-flex items-center justify-center gap-2" href="#servicios">
+                            Explorar Servicios
+                        </a>
+</div>
+</div>
+<div class="hidden md:block relative h-[500px] w-full rounded-2xl overflow-hidden savila-shadow border border-outline-variant/50 bg-surface">
+<img class="absolute inset-0 w-full h-full object-cover opacity-90 mix-blend-multiply" data-alt="A high-tech digital illustration representing software engineering. The scene features glowing lines of code, precise geometric metallic structures, and subtle holographic data overlays in a light mode aesthetic. The color palette emphasizes crisp whites, metallic grays, and precise cobalt blue accents, conveying precision, robust architecture, and modern cloud infrastructure. The mood is professional, innovative, and structurally sound." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyO17jfXU88mVVfP6kioKnPcNXqjm7Rve829EAQqeui5JjvGxChKlxFet_8EifmHZIK0goZ5ShXDwTO0qPfP_gEf42KTTa7IaCeYeDImOBieM20Zio2BqKbekZ2qd8i__AAhJj7gFLuxwYlQ2ANRTHLIcGbZ6raOMfXkFApfkprzzyex4zVEPaPwsiXPZeKq-cYea-JdrYQcwbo8aNDy9LXhDOYyveXYcVuSz6UjDXQcDgz6EDedou"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-surface/80 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface" id="nosotros">
+<div class="max-w-container-max mx-auto grid md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 mb-10 md:mb-0">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Ingeniería Colombiana,<br/>Calidad Global.</h2>
+<div class="w-16 h-1 bg-primary mb-6 rounded-full"></div>
+</div>
+<div class="md:col-span-7">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        Con sede en <strong>Bogotá, Colombia</strong>, en Savilu nos enorgullece ser un hub de talento excepcional en ingeniería de software. No somos solo programadores; somos arquitectos de soluciones digitales y socios estratégicos en tu transformación digital.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Aplicamos metodologías ágiles y principios de ingeniería de software rigurosos para garantizar que cada línea de código contribuya directamente a los objetivos de tu negocio, asegurando escalabilidad, seguridad y un rendimiento impecable.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Services Grid Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low border-y metallic-border" id="servicios">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest mb-2 block">Nuestras Capacidades</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Servicios Especializados</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface rounded-2xl p-8 metallic-border savila-shadow hover-lift group">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">code_blocks</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3">Custom Software</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Desarrollo de aplicaciones web y móviles a la medida, diseñadas desde cero para resolver las necesidades específicas de tu operativa y mercado.
+                        </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-2xl p-8 metallic-border savila-shadow hover-lift group">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">cloud</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3">Cloud Solutions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Arquitectura, migración y gestión en la nube utilizando proveedores líderes como AWS, Azure y Google Cloud Platform para máxima disponibilidad.
+                        </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-2xl p-8 metallic-border savila-shadow hover-lift group">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">api</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3">APIs &amp; Backend</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Construcción de microservicios y APIs RESTful/GraphQL robustas, asegurando integraciones fluidas y procesamiento de datos eficiente.
+                        </p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-2xl p-8 metallic-border savila-shadow hover-lift group">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_tree</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3">DevOps CI/CD</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Automatización de pipelines de integración y despliegue continuo para acelerar la entrega de valor y minimizar riesgos en producción.
+                        </p>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface rounded-2xl p-8 metallic-border savila-shadow hover-lift group md:col-span-2 lg:col-span-1">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings_suggest</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3">Optimization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Auditoría y optimización de entornos de desarrollo existentes, refactorización de código legado y mejora de rendimiento general.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Us Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface" id="por-que">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">Por qué Elegirnos</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="mt-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Enfoque en Necesidades Reales</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">No sobre-ingenierizamos. Construimos exactamente lo que tu negocio necesita para operar mejor hoy y escalar mañana.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Talento de Alta Calidad</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Nuestro equipo en Bogotá está compuesto por ingenieros senior con experiencia en proyectos corporativos complejos.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Modern Tech Stack</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Utilizamos las tecnologías más robustas y probadas del mercado, asegurando que tu producto sea moderno, seguro y mantenible a largo plazo.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="relative rounded-2xl overflow-hidden savila-shadow border border-outline-variant/50 h-[400px]">
+<img class="w-full h-full object-cover" data-alt="A clean, highly organized modern engineering office environment in Bogota. The workspace features sleek metallic desks, multiple high-resolution monitors displaying complex code architectures, and subtle indoor aloe vera plants adding an organic touch. The lighting is bright and diffuse, creating a light mode, tech-forward aesthetic. The mood is collaborative, focused, and deeply professional, reflecting high-quality talent at work." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEJz1BCn1t0T0be22rAhEG0F1wk_ZNMHsxI3_a3Pu7CQyrCLUJP5pdzM2dhy5409Jsovdv3m7RUj1J1MMX7Nj4O2u962vpHfkNA8eZnRX7s15JKL5BVZil4-2wVGJDqhbBECIa1Tozuz-R7Jt-F7E0g9qiu23XrVrIM5fYNxbLM9s66bg2hYMdpWD00Y-SphyEoxF8qcVnf6bnPer5Xa8HHEWk98H9vYZrCoUseTm_utYZs43w_7_5"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-high" id="contacto">
+<div class="max-w-container-max mx-auto bg-surface rounded-3xl savila-shadow metallic-border overflow-hidden">
+<div class="grid md:grid-cols-2">
+<!-- Form -->
+<div class="p-8 md:p-12 lg:p-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Iniciemos un Proyecto</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Déjanos tus datos y un ingeniero líder se pondrá en contacto contigo.</p>
+<form class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Nombre Completo</label>
+<input class="w-full bg-transparent border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md text-on-surface" placeholder="Ej. Juan Pérez" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Correo Corporativo</label>
+<input class="w-full bg-transparent border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md text-on-surface" placeholder="juan@empresa.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Cuéntanos sobre tu necesidad técnica</label>
+<textarea class="w-full bg-transparent border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md text-on-surface resize-none" placeholder="Describe brevemente el alcance del proyecto..." rows="4"></textarea>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary px-6 py-4 rounded-lg font-label-md text-label-md font-bold hover:bg-tertiary/90 transition-colors shadow-sm active:scale-95 duration-150 border-t border-white/20" type="submit">
+                                Enviar Mensaje
+                            </button>
+</form>
+</div>
+<!-- Info -->
+<div class="bg-primary-container text-on-primary-container p-8 md:p-12 lg:p-16 relative overflow-hidden">
+<!-- Decorative background -->
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-white mb-8">Información Corporativa</h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4 text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-white mb-1">Oficina Central</p>
+<p class="font-body-md text-body-md opacity-90">Calle 192 # 11a-51<br/>Bogotá, Colombia</p>
+</div>
+</div>
+<div class="flex items-start gap-4 text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">phone_iphone</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-white mb-1">Teléfono / WhatsApp</p>
+<p class="font-body-md text-body-md opacity-90">316 3691949</p>
+</div>
+</div>
+<div class="flex items-start gap-4 text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-white mb-1">Horarios de Atención</p>
+<p class="font-body-md text-body-md opacity-90">Lunes: 8:00 - 18:00 h<br/>Martes a Viernes: 24h</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-primary-fixed/20">
+<p class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider mb-4">Ingeniería de Precisión</p>
+<img alt="Savilu Logo" class="h-12 w-auto object-contain brightness-0 invert opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDge58XawY8j4IpETPXS6SHHLgVm6VT0Tn8Y7Nzz2yb_RHpaFfkGiQ2Pc-yuIF4sq640uVpshgMdmDXfGl3TvxXXef4yRgPE0FPeuohoHnyM8sJgtQMrqquyHrZiw_P6VWTHqLAH1BincP27Ue7zNTC8W4hPwHKb0D2GisJ2tqjbufzrwi2TTN0aTEeXEBfIC2Vcg1S6H_PY5METPhhDI5TjyRiApGElLF2tXT3egThBZPE2ZcaAmtgOTG4z_aIxhcv5Q"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating WhatsApp Button -->
+<a aria-label="Contactar por WhatsApp" class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover-lift" href="https://wa.me/573163691949" rel="noopener noreferrer" target="_blank">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path>
+</svg>
+</a>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface full-width border-t border-outline-variant flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="flex flex-col items-start gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">SAVILU</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant/80">Ingeniería de software a la medida.</p>
+</div>
+<!-- Contact Links -->
+<div class="flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">Calle 192 # 11a-51</p>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">316 3691949</p>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">Horarios: Lun 8-18h / Mar-Vie 24h</p>
+</div>
+<!-- Copyright -->
+<div class="flex flex-col md:items-end justify-end mt-8 md:mt-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant/80">© 2024 Savilu Desarrollo de Software. Bogotá, Colombia.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
